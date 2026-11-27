@@ -1485,11 +1485,13 @@
     /* =========================================================
        ОКНО ПОСЛЕ ТАЙМЕРА
        ========================================================= */
-    body.is-timeout-open {
+    body.is-timeout-open,
+    body.is-song-open {
       overflow: hidden;
     }
 
-    .timeout-overlay {
+    .timeout-overlay,
+    .song-reveal-overlay {
       position: fixed;
       inset: 0;
       z-index: 500;
@@ -1503,6 +1505,10 @@
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       animation: modalFadeIn 0.2s ease both;
+    }
+
+    .song-reveal-overlay {
+      z-index: 520;
     }
 
     .timeout-modal {
@@ -1531,12 +1537,14 @@
     }
 
     .timeout-modal::-webkit-scrollbar,
-    .timeout-players::-webkit-scrollbar {
+    .timeout-players::-webkit-scrollbar,
+    .song-reveal::-webkit-scrollbar {
       width: 4px;
     }
 
     .timeout-modal::-webkit-scrollbar-thumb,
-    .timeout-players::-webkit-scrollbar-thumb {
+    .timeout-players::-webkit-scrollbar-thumb,
+    .song-reveal::-webkit-scrollbar-thumb {
       border-radius: 999px;
       background: rgba(252, 238, 10, 0.28);
     }
@@ -1643,6 +1651,131 @@
       font-size: clamp(17px, 4.4vw, 20px);
     }
 
+    .song-reveal {
+      position: relative;
+      width: min(100%, 440px);
+      max-height: calc(
+        100svh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+      );
+      padding: 23px 20px 20px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 1px solid rgba(252, 238, 10, 0.32);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% -8%, rgba(252, 238, 10, 0.16), transparent 38%),
+        radial-gradient(circle at 105% 105%, rgba(255, 0, 255, 0.14), transparent 46%),
+        linear-gradient(160deg, #2b1247 0%, #160725 72%);
+      box-shadow:
+        0 30px 72px rgba(0, 0, 0, 0.6),
+        0 0 44px rgba(252, 238, 10, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      text-align: center;
+      animation: timeoutPop 0.34s cubic-bezier(0.2, 0.85, 0.25, 1.1) both;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(252, 238, 10, 0.3) transparent;
+    }
+
+    .song-reveal__badge {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 13px;
+      border: 1px solid rgba(252, 238, 10, 0.55);
+      border-radius: 50%;
+      color: var(--yellow);
+      background: radial-gradient(circle, rgba(252, 238, 10, 0.2), rgba(252, 238, 10, 0.035) 70%);
+      box-shadow:
+        0 0 0 7px rgba(252, 238, 10, 0.03),
+        0 0 25px rgba(252, 238, 10, 0.18);
+      font-family: var(--font-display);
+      font-size: 27px;
+      line-height: 1;
+      text-shadow: 0 0 15px rgba(252, 238, 10, 0.62);
+    }
+
+    .song-reveal__kicker {
+      margin: 0 0 4px;
+      color: var(--pink);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.26em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px rgba(255, 0, 255, 0.66);
+    }
+
+    .song-reveal__word {
+      margin: 0;
+      overflow-wrap: anywhere;
+      color: var(--yellow);
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8.5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 0.98;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 7px rgba(252, 238, 10, 0.62),
+        0 0 26px rgba(252, 238, 10, 0.24),
+        0 4px 0 rgba(87, 77, 0, 0.48);
+    }
+
+    .song-reveal__word:focus {
+      outline: none;
+    }
+
+    .song-reveal__text {
+      margin: 13px 0 8px;
+      color: #c5b2dc;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      line-height: 1.4;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .song-reveal__list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+
+    .song-reveal__song {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      color: #f6edff;
+      background: rgba(9, 3, 17, 0.45);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.42;
+    }
+
+    .song-reveal__note {
+      flex: 0 0 auto;
+      color: var(--pink);
+      font-size: 11px;
+      line-height: 1.4;
+      text-shadow: 0 0 10px rgba(255, 0, 255, 0.56);
+    }
+
+    .song-reveal__next {
+      width: 100%;
+      min-height: 58px;
+      margin-top: 14px;
+      font-size: clamp(16px, 4.2vw, 19px);
+    }
+
     @media (max-width: 340px) {
       .timeout-players {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1668,6 +1801,28 @@
       .timeout-modal__continue {
         min-height: 54px;
         padding: 0 12px;
+        font-size: 15px;
+      }
+
+      .song-reveal {
+        padding: 19px 15px 15px;
+      }
+
+      .song-reveal__badge {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 11px;
+        font-size: 23px;
+      }
+
+      .song-reveal__song {
+        padding: 9px 10px;
+        font-size: 11.5px;
+      }
+
+      .song-reveal__next {
+        min-height: 54px;
+        padding: 0 10px;
         font-size: 15px;
       }
     }
@@ -2320,6 +2475,32 @@
     </section>
   </div>
 
+  <div id="songRevealOverlay" class="song-reveal-overlay" hidden>
+    <section
+      id="songRevealModal"
+      class="song-reveal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="songRevealKicker songRevealTitle"
+      aria-describedby="songRevealText"
+    >
+      <div class="song-reveal__badge" aria-hidden="true">♪</div>
+
+      <p id="songRevealKicker" class="song-reveal__kicker">Песни к слову</p>
+      <h2 id="songRevealTitle" class="song-reveal__word" tabindex="-1">«слово»</h2>
+      <p id="songRevealText" class="song-reveal__text">Можно было спеть:</p>
+
+      <ul id="songRevealList" class="song-reveal__list"></ul>
+
+      <button id="songRevealNextBtn" class="btn btn--primary song-reveal__next" type="button">
+        Следующее слово
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5 12h14M13 6l6 6-6 6"></path>
+        </svg>
+      </button>
+    </section>
+  </div>
+
   <script>
     (() => {
       "use strict";
@@ -2532,6 +2713,212 @@
       ];
 
       /* =====================================================
+         ПРИМЕРЫ ПЕСЕН К СЛОВАМ
+         ===================================================== */
+      const SONG_HINTS = {
+        "ночь": ["Андрей Губин — «Ночь»", "Джизус — «Ночь»", "Кино — «Ночь»"],
+        "сердце": ["Би-2 — «Сердце»", "Дима Билан — «Сердце»", "1.5 кг Отличного Пюре — «Сердце»"],
+        "небо": ["Ани Лорак — «Небо»", "Ария — «Небо»", "Иванушки International — «Небо»"],
+        "дождь": ["Алиса — «Дождь»", "ДДТ — «Дождь»", "Земфира — «ДОЖДЬ»"],
+        "дорога": ["Агата Кристи — «Дорога»", "МакSим — «Дорога»", "Леонид Агутин — «Дорога»"],
+        "луна": ["Джизус — «Луна»", "Леонид Агутин — «Луна»", "25/17 — «Луна»"],
+        "звезда": ["JONY — «Звезда»", "Алиса — «Звезда»", "ДДТ — «Звезда»"],
+        "город": ["Аквариум — «Город»", "Ария — «Город»", "Земфира — «ГОРОД»"],
+        "ветер": ["JONY — «Ветер»", "Алиса — «Ветер»", "Валерия — «Ветер»"],
+        "снег": ["Валерия — «Снег»", "Земфира — «снег»", "Машина Времени — «Снег»"],
+        "любовь": ["Zivert — «любовь»", "Ани Лорак — «Любовь»", "Артур Пирожков — «Любовь»"],
+        "огонь": ["Владимир Кузьмин — «Огонь»", "Мельница — «Огонь»", "Руки Вверх — «Огонь»"],
+        "вода": ["REFLEX — «Вода»", "7раса — «Вода»", "DASHI — «Вода»"],
+        "солнце": ["Ани Лорак — «Солнце»", "Света — «Солнце»", "Анжелика Варум — «Солнце»"],
+        "рассвет": ["2hug — «Рассвет»", "ARVIN & STXPNXY — «Рассвет»", "BODIEV — «Рассвет»"],
+        "закат": ["Ария — «Закат»", "Триада — «Закат»", "Макс Корж — «Малиновый закат»"],
+        "море": ["ХАННА — «Море»", "Тимати — «Море»", "DAKOOKA — «Море»"],
+        "река": ["Аквариум — «Река»", "Земфира — «РЕКА»", "Мельница — «Река»"],
+        "берег": ["Andrey Hart — «Берег»", "botanichesky sad — «Берег»", "Grottos — «Берег»"],
+        "песок": ["Би-2 — «Песок»", "Дима Билан — «Вода, песок»", "DeadSkyPlace — «Песок»"],
+        "гроза": ["Джизус — «Гроза»", "Ирина Аллегрова — «Гроза»", "Сплин — «Гроза»"],
+        "туман": ["ДДТ — «Туман»", "Иванушки International — «Туман»", "Сектор Газа — «Туман»"],
+        "облако": ["Юрий Шатунов — «Облако ночь»", "Иванушки International — «Облако волос»", "Фабрика — «Облако волос»"],
+        "радуга": ["Alai Oli — «Радуга»", "Asik & BALLER — «Радуга»", "Aura — «Радуга»"],
+        "зима": ["REFLEX — «Зима»", "Иванушки International — «Зима»", "МакSим — «Зима»"],
+        "весна": ["Дима Билан — «Весна»", "Иван Дорн — «Весна»", "Кино — «Весна»"],
+        "лето": ["Кино — «Лето»", "Ласковый май — «Лето»", "9 Грамм — «Лето»"],
+        "осень": ["Баста — «Осень»", "Ласковый май — «Осень»", "Михаил Боярский — «Осень»"],
+        "утро": ["Пикник — «Утро»", "Noize MC — «Утро»", "044 ROSE — «УТРО»"],
+        "вечер": ["Алиса — «Вечер»", "Мумий Тролль — «Вечер»", "Пикник — «Вечер»"],
+        "день": ["МОТ — «День и ночь»", "ВИА Гра — «День без тебя»", "Мумий Тролль — «Тот День Когда»"],
+        "час": ["Эпидемия — «Час испытания»", "Машина Времени — «В Добрый Час»", "ДДТ — «В час, когда усну»"],
+        "минута": ["Многоточие — «Минута»", "Black Hole Surfers — «Минута»", "Co-company — «Минута»"],
+        "время": ["Макс Корж — «Время»", "Машина Времени — «Время»", "Леонид Агутин — «Время - вода»"],
+        "жизнь": ["Крематорий — «Жизнь»", "Niaz Diasamidze & 33А — «Жизнь»", "Vesanji — «Жизнь»"],
+        "судьба": ["Лолита — «Судьба»", "BATO — «Судьба»", "SABU — «Судьба»"],
+        "мечта": ["Валерий Меладзе — «Мечта»", "Дюна — «Мечта»", "5УТРА — «Мечта»"],
+        "надежда": ["Порнофильмы — «Надежда»", "JABO — «Надежда»", "PIZZA — «Надежда»"],
+        "вера": ["Валерий Меладзе — «Вера»", "Крематорий — «Вера»", "Валерий Меладзе — «Салют, Вера!»"],
+        "правда": ["25/17 — «Правда»", "Animal ДжаZ — «Правда»", "Armich — «Правда»"],
+        "ложь": ["София Ротару — «Ложь»", "25/17 — «Ложь»", "Animal ДжаZ — «Ложь»"],
+        "свобода": ["ДДТ — «Свобода»", "Звери — «Свобода»", "Ирина Аллегрова — «Свобода»"],
+        "воля": ["Мари Краймбрери — «Воля не моя»", "Ария — «Воля и разум»", "ANILEDA — «Воля»"],
+        "сила": ["Chernoburkv — «Сила»", "Illaria — «Сила»", "Mr Big Mac — «Сила»"],
+        "слабость": ["Ольга Бузова — «Слабость»", "BAELI — «Слабость»", "Big Bart — «Слабость»"],
+        "страх": ["Алиса — «Страх»", "Ария — «Встань, страх преодолей»", "Acytota & Нотэбёрд — «Страх»"],
+        "смех": ["Zivert — «смех и грех»", "fanny kaplan — «смех»", "KSB muzic — «Смех»"],
+        "слеза": ["Akris & Teddy — «Слеза»", "Bakhtin — «Слеза»", "GRIBANOV — «Слеза»"],
+        "улыбка": ["Юрий Шатунов — «Улыбка»", "Николай Басков — «Улыбка»", "DONI, Timran & DJ Daveed — «Улыбка»"],
+        "взгляд": ["Наутилус Помпилиус — «Взгляд с экрана»", "712 — «Взгляд»", "7afa — «Взгляд»"],
+        "голос": ["Анжелика Варум — «Голос»", "Владимир Кузьмин — «Голос»", "Каспийский груз — «Голос»"],
+        "слово": ["Алиса — «Слово»", "Oxxxymiron — «Слово мэра»", "Макс Корж — «Слово пацана»"],
+        "песня": ["Земфира — «песня»", "Тима Белорусских — «Песня - SOS»", "Кино — «Песня без слов»"],
+        "музыка": ["Бьянка — «Музыка»", "Кишлак — «Музыка»"],
+        "гитара": ["Ленинград — «Гитара»", "Песняры — «Гитара»", "Absolutely Relaxing Oasis — «Гитара»"],
+        "скрипка": ["Баста — «Скрипка Страдивари»", "Сплин — «Волшебная скрипка»", "Валерий Меладзе — «Не тревожь мне душу, скрипка»"],
+        "барабан": ["Чайф — «Про бобра и барабан»", "Karl Hlamkin — «Барабан»", "MAX BABAY — «Барабан»"],
+        "танец": ["Кино — «Танец»", "Король и Шут — «Танец злобного гения»", "ALIANA & Vnutro — «Танец»"],
+        "ритм": ["GRIN & Delkus — «Ритм»", "Karina Evn — «Ритм»", "Lilia — «Ритм»"],
+        "тишина": ["Zivert — «Тишина»", "Смоки Мо — «Тишина»", "7000$ — «Тишина»"],
+        "шум": ["Каста — «Вокруг шум»", "DiUv & Kara — «Шум»", "DZHALIL — «Шум»"],
+        "эхо": ["Мираж — «Эхо»", "Пикник — «Эхо»", "appliexe — «Эхо»"],
+        "свет": ["Лолита — «Свет»", "Валерий Меладзе — «Свет уходящего солнца»", "Макс Корж — «Пламенный свет»"],
+        "тень": ["Oxxxymiron — «Тень»", "Би-2 — «Тень»", "Многоточие — «Тень»"],
+        "тьма": ["Beautiful Boys — «Тьма»", "Bellfaer — «Тьма»", "Denis Bubnov — «Тьма»"],
+        "искра": ["ATL — «Искра»", "Аффинаж — «Искра»", "Mary Gu & ЛСП — «Искра»"],
+        "пламя": ["The Limba — «Пламя»", "Ани Лорак — «Пламя»", "3-ий Январь — «Пламя»"],
+        "дым": ["Алиса — «Дым»", "ДДТ — «Дым»", "Триада — «Дым»"],
+        "пепел": ["The Limba — «Пепел»", "Аквариум — «Пепел»", "3.56 am — «Пепел»"],
+        "земля": ["Алиса — «Земля»", "AGAYAN & H8.HOOD — «Земля»", "Andery Toronto & GUBANOVA — «Земля»"],
+        "гора": ["Земфира — «ГОРА»", "Astrosail — «Гора»", "Eava — «Гора»"],
+        "лес": ["Смоки Мо — «Лес»", "23 — «Лес»", "Bel Suono — «Лес»"],
+        "поле": ["Anna Zanger — «Поле»", "Flower knife — «Поле»", "Gayka — «Поле»"],
+        "трава": ["Дима Билан — «Трава у дома»", "Наутилус Помпилиус — «Небо и трава»", "Мельница — «Голубая трава»"],
+        "цветок": ["Анжелика Варум — «Цветок»", "Кристина Орбакайте — «Цветок»", "ВИА Гра — «Цветок и нож»"],
+        "роза": ["Adyl Ibragimov — «Роза»", "Akris & Teddy — «Роза»", "Alex Simons — «Роза»"],
+        "дерево": ["Аквариум — «Дерево»", "Кино — «Дерево»", "7раса — «Дерево»"],
+        "лист": ["BREEV — «Лист»", "RINAL — «Лист»", "Svrm — «Лист»"],
+        "камень": ["Сплин — «Камень»", "Би-2 — «Философский камень»", "Astrosail — «Камень»"],
+        "пыль": ["Аквариум — «Пыль»", "Ария — «Ангельская пыль»", "Abyssphere — «Пыль»"],
+        "стекло": ["Три дня дождя — «Стекло»", "Каспийский груз — «Стекло 3апотело»", "CHAWSY — «Стекло»"],
+        "зеркало": ["Баста — «Зеркало»", "Ханна — «Зеркало»", "Forest Fire — «Зеркало»"],
+        "окно": ["Glory Hunters — «Окно»", "Graven Spire — «Окно»", "ssshhhiiittt! — «окно»"],
+        "дверь": ["Кино — «Закрой за мной дверь, я ухожу»", "(the)Dead Elvis — «Дверь»", "Sangria — «Дверь»"],
+        "ключ": ["Тимати — «Ключи от рая»", "Владимир Кузьмин — «Ключевой вопрос»", "Валерия — «Ключики»"],
+        "замок": ["chever — «Замок»", "DEKAdance — «Замок»", "Leto V Gorode — «Замок»"],
+        "стена": ["25/17 — «Стена»", "Zero People — «Стена»", "Анатолий Крупнов — «Стена»"],
+        "крыша": ["bishkek — «крыша»", "Killer Honda — «Крыша»", "Андрей Корф — «Крыша»"],
+        "дом": ["Miyagi — «Дом»", "Вера Брежнева — «Дом»", "Eltray — «Дом»"],
+        "квартира": ["KANO MUSIC — «Квартира»", "Liza Evans — «Квартира»", "Olivan — «Квартира»"],
+        "лестница": ["Сплин — «Лестница»", "ARTUR KARTON — «Лестница»", "AuroB — «Лестница»"],
+        "лифт": ["25/17 — «Лифт»", "MMUST — «Лифт»", "Mono — «Лифт»"],
+        "улица": ["Баста — «Улица»", "Ария — «Улица роз»", "Noize MC — «Улица Авеля»"],
+        "проспект": ["ASHY BLONDE — «Проспект»", "Bagati Boyz — «Проспект»", "dreaming boi — «Проспект»"],
+        "метро": ["Tenkorr — «Метро»", "TiNew — «Метро»", "АнимациЯ — «Метро»"],
+        "поезд": ["Алиса — «Поезд»", "Тима Белорусских — «Поезда»", "25/17 — «Поезд»"],
+        "самолёт": ["DEAD BLONDE — «Самолёт»", "Валерия — «Самолёт»", "Владимир Кузьмин — «Самолёт»"],
+        "машина": ["Ленинград — «Машина»", "Night Flicker — «Машина»", "NIKITA — «Машина»"],
+        "корабль": ["Сплин — «Корабль ждёт!»", "Николай Басков — «Корабль судьбы»", "25/17 — «Корабль»"],
+        "лодка": ["Алиса — «Лодка»", "Григорий Лепс — «Лодка»", "balabanova — «Лодка»"],
+        "билет": ["Dabro — «Билет»", "Агата Кристи — «Билеты проданы»", "Иванушки International — «Билетик в кино»"],
+        "вокзал": ["ДДТ — «Вокзал»", "Непара — «Вокзал»", "Непара — «Вокзал на двоих»"],
+        "аэропорт": ["Леонид Агутин — «Аэропорты»", "Bakhtin — «Аэропорт»", "DJ Tymbo4kar — «Аэропорт»"],
+        "чемодан": ["Владимир Кузьмин — «Чемодан»", "Катя Лель — «Чемодан»", "Крематорий — «Чемодан президента»"],
+        "письмо": ["Агата Кристи — «Письмо»", "Сплин — «Письмо»", "Три дня дождя — «Письмо»"],
+        "телефон": ["Владимир Кузьмин — «Телефон»", "Пикник — «Телефон»", "Валерия — «Телефон»"],
+        "экран": ["Технология — «Экран»", "ПОРНОФИЛЬМЫ — «Экраны»", "Aivis Voice — «Экран»"],
+        "фото": ["Владимир Кузьмин — «Фотомодель»", "Ленинград — «Фотосессия»", "baadee — «фото»"],
+        "камера": ["Noize MC — «Камера, мотор!»", "Basco Gabino — «Камера»", "blockeddamage — «Камера»"],
+        "интернет": ["ForAboutFrom — «Интернет»", "KOSTYABOY — «Интернет»", "Maya ROSSA — «Интернет»"],
+        "радио": ["Пошлая Молли — «Радио Жажда»", "Аквариум — «Радио Шао Линь»", "Би-2 — «Радиовьетнам»"],
+        "телевизор": ["AGURI — «Телевизор»", "WRACKSPURTS — «Телевизор»", "Брутто — «Телевизор»"],
+        "кино": ["dailycosmonaut — «Кино»", "Macan — «Кино»", "Фатиния — «Кино...»"],
+        "театр": ["Алиса — «Театр»", "Баста — «Театр»", "Алиса — «Театр теней»"],
+        "сцена": ["Background Music Masters — «Сцена»", "Borya Kaufman — «Сцена»", "Cassiopeia Morena — «Сцена»"],
+        "зал": ["Алина Воробейкина — «Зал ожидания»", "Зори — «Зал»"],
+        "аплодисменты": ["Анастасия Волочкова — «Аплодисменты»", "Игорь Демарин — «Аплодисменты»", "Пижама — «Аплодисменты»"],
+        "антракт": ["Animal ДжаZ — «Антракт»", "Цинк Уродов — «Антракт»"],
+        "занавес": ["Ирина Аллегрова — «Занавес»", "Валерий Леонтьев — «Занавес»", "ASAMMUELL — «Занавес»"],
+        "софит": ["Kavabanga — «Софиты»", "The Limba — «Софиты»"],
+        "сон": ["Баста — «Сон»", "Эндшпиль — «Сон»", "25/17 — «Сон»"],
+        "кошмар": ["Noize MC — «Кошмар Эвридики»", "Сплин — «Кошмары»", "9 грамм — «Кошмар»"],
+        "память": ["Ария — «Память»", "Кровосток — «Память»", "Ария — «Память о...»"],
+        "детство": ["Би-2 — «Детство»", "Каспийский груз — «Детство»", "Ласковый май — «Детство»"],
+        "юность": ["Dabro — «Юность»", "[Amatory] — «юность»", "Akmalov — «Юность»"],
+        "старость": ["Alex Reeg — «Старость»", "Alica Negro — «СТАРОСТЬ»", "ARCHON 13 — «Старость»"],
+        "друг": ["Земфира — «Друг»", "Ai Mori — «Друг»", "Archi — «Друг»"],
+        "враг": ["Grafa — «Враг»", "Кошка Сашка — «Враг»", "Перски — «Враг»"],
+        "семья": ["Danira13 — «Семья»", "Guy Farley — «Семья»", "StaFFорд63 — «Семья»"],
+        "мама": ["Алиса — «Мама»", "Баста — «Мама»", "Земфира — «мама»"],
+        "отец": ["Aquarium — «Отец яблок»", "Король и Шут — «Отец и маски»", "Леонид Агутин — «Отец рядом с тобой»"],
+        "ребёнок": ["Земфира — «Ребенок»", "Пикник — «Ребёнок»", "Элджей — «Ребёнок рожденный сиять»"],
+        "школа": ["Би-2 — «Школа танцев»", "2hug — «Школа»", "AK-47 — «Школа»"],
+        "урок": ["Сплин — «Урок географии»", "6 лет — «урок»", "BAGANNA — «Урок»"],
+        "каникулы": ["Annet STAR — «Каникулы»", "Boom — «Каникулы»", "PAYWALL — «каникулы»"],
+        "праздник": ["Пикник — «Праздник»", "ПОРНОФИЛЬМЫ — «Праздник»", "Скриптонит — «Праздник»"],
+        "подарок": ["ДДТ — «Подарок»", "25/17 — «Подарок»", "4EDGE — «Подарок»"],
+        "сюрприз": ["Aquarium — «Сюрприз»", "Тимати — «Сюрприз»", "#ТВОЙАПРЕЛЬ — «Сюрприз»"],
+        "торт": ["25/17 — «Торт»", "САФАРИ — «Торт»", "Манго-Манго — «Торт»"],
+        "свеча": ["Стас Михайлов — «Свеча»", "Алла Пугачёва — «Свеча горела»", "Танцы минус — «Свеча»"],
+        "конфета": ["Света — «Конфета»", "Ashi — «Конфета»", "bo4a73 — «Конфета»"],
+        "шоколад": ["ANNA ASTI — «Шоколад»", "Kenjebek Nurdolday — «Шоколад»", "Жанна Фриске — «Шоколад»"],
+        "кофе": ["Нюта — «Кофе»", "Lumen — «Кофе»", "Нервы — «Кофе мой друг»"],
+        "чай": ["Аквариум — «Чай»", "ДДТ — «Чай»"],
+        "лимонад": ["ЛСП — «Лимонад»", "16тктв — «Лимонад»", "ADUSHKINA — «Лимонад»"],
+        "стакан": ["Аквариум — «Стаканы»", "Григорий Лепс — «Стаканы»", "JONY — «Пустой стакан»"],
+        "ложка": ["NARGIZA — «Ложка»", "Бурёнка Даша — «Вилка, ложка, нож»", "Клоун Плюх & Аня Мартин — «Чашка, ложка»"],
+        "вилка": ["Бурёнка Даша — «Вилка, ложка, нож»", "Сергей Курёхин — «Танцующая вилка»", "Эдик Южный & Amathia — «Вилка»"],
+        "тарелка": ["Мумий Тролль — «Летающая тарелка»", "Аквариум — «Летающая тарелка»", "Клоун Плюх — «Тарелка»"],
+        "чашка": ["Марина Хлебникова — «Чашка кофию»", "Вячеслав Добрынин — «Чашка чая»", "Тутси — «Чашка капучино»"],
+        "страсть": ["Владимир Кузьмин — «Страсть»", "Иван Дорн — «Страсть»", "$Korp — «Страсть»"],
+        "соблазн": ["Noize MC — «Соблазн»", "$urgen$ — «Соблазн»", "AURA VTRK — «Соблазн»"],
+        "поцелуй": ["Dabro — «Поцелуй»", "Найк Борзов — «Поцелуй и укус»", "Asenssia — «Поцелуй»"],
+        "кровать": ["Те100стерон — «Кровать»", "Шарлот — «В кровать тебя хочу»", "Zventa Sventana — «Кровать»"],
+        "грех": ["M'Dee — «Грех»", "Neverlove — «Грех»", "The Matrixx — «Грех»"],
+        "искушение": ["Ария — «Искушение»", "Пикник — «Искушение»", "Barrera — «Искушение»"],
+        "желание": ["Обе Две — «Желание»", "My Autumn — «Желание»", "Кристина Кошелева — «Желание»"],
+        "ласка": ["Velarose — «Ласкай меня»", "Чай Вдвоём — «Ласковая моя»"],
+        "объятие": ["лампабикт — «Объятия»", "Денис RiDer — «Объятия нас лечат»", "Сергей Марамзин — «Объятие»"],
+        "нагота": ["Alex Core — «Нагота»", "as'amí — «нагота»", "Crayzper — «Нагота»"],
+        "тело": ["DEAD BLONDE — «Тело»", "Валерия — «Тело хочет любви»", "Kondratie — «Тело»"],
+        "кожа": ["Gilava — «Кожа»", "АИГЕЛ — «Кожа»", "U-topia — «КОЖА, В КОТОРОЙ Я ЖИВУ»"],
+        "губы": ["Ольга Бузова — «Губы»", "ANDRO — «Губы»", "Dose — «Губы»"],
+        "язык": ["Nogu Svelo! — «Язык огня»", "4n Way — «Язык тела»", "Клоун Плюх & Аня Мартин — «Язык»"],
+        "шёпот": ["Кровосток — «Шепоток»", "Сергей Лазарев — «Шепотом»", "2ВЫСШИХ3ВСЕВЫШНИХ — «ШЁПОТ»"],
+        "стон": ["Ицык Цыпер — «Стон»", "Дима Баженов — «Стон»", "Ангел НеБес — «Стон!»"],
+        "оргазм": ["ARCHIST — «Оргазм»", "Neoprod — «Оргазм»", "No caps.real — «Оргазм»"],
+        "секс": ["Кровосток — «Секс это»", "Лолита — «Секси»", "Владимир Кузьмин — «Секс-игрушка»"],
+        "эротика": ["#кровьназапястье — «эротика»", "IVAN IDAN — «Эротика»", "Tebekov — «Эротика»"],
+        "флирт": ["The Limba — «Флиртуй»", "92ECHO — «Флирт»", "Agro memos — «Флирт»"],
+        "измена": ["Ronan — «Измена»", "stoplife — «измена»", "ZAKHAR MUSIC — «Измена»"],
+        "любовник": ["Anxieties — «любовник»", "Ari Stars — «Любовник»", "BeFFR — «Любовник»"],
+        "любовница": ["Alex Lim — «Любовница»", "Antey Sound — «Любовница»", "BAllASHOV — «Любовница»"],
+        "свидание": ["Наутилус Помпилиус — «Свидание»", "Shluzov — «Свидание»", "Slavique Green — «Свидание»"],
+        "роман": ["Винтаж — «Роман»", "Kandabarov — «Роман»", "Алексей брянцев — «Роман»"],
+        "ревность": ["[ШТУRМ] — «Ревность»", "AMG Project — «Ревность»", "Avoidlove — «Ревность»"],
+        "похоть": ["7Hz Riot — «Похоть»", "Aksel' — «Похоть»", "coldafflict — «Похоть»"],
+        "массаж": ["gu1vazZ — «Массаж»", "Kita Merz — «Массаж»", "Meditation Music Zone — «Массаж»"],
+        "шампанское": ["Лолита — «Шампанское»", "Djscrezee — «Шампанское»", "ESKIN — «Шампанское»"],
+        "вино": ["Аквариум — «Вино из песка»", "Король и Шут — «Вино хоббитов»"],
+        "алкоголь": ["Ольга Бузова — «Алкоголь»", "Сплин — «Алкоголь»", "7раса — «Алкоголь»"],
+        "похмелье": ["bubl_gum — «Похмелье»", "BUNCEV — «Похмелье»", "creepyleaks — «похмелье»"],
+        "сигарета": ["67pain — «сигарета»", "77PID’YIZD — «Сигарета»", "CHEPIKK — «Сигарета»"],
+        "стриптиз": ["Винтаж — «Стриптиз»", "Наутилус Помпилиус — «Стриптиз»", "2002 Kazantip & Человек-крот — «Стриптиз»"],
+        "кружево": ["Aurora Iris — «Кружево»", "Ed Panferov — «Кружево»", "Future ex — «кружево»"],
+        "чулки": ["Bassoff — «ЧУЛКИ»", "Lil Jesta — «Чулки»", "OXYCODXNE — «Чулки»"],
+        "бельё": ["davidchi — «Бельё»", "EK$ERANS — «Бельё»", "Grumpy Demidov — «Бельё»"],
+        "презерватив": ["40 градусов — «Презерватив»", "DashaDron — «Презерватив»", "FUCKTORY — «Презерватив»"],
+        "клубничка": ["I-llusion — «Клубничка»", "otKOSTETa — «Клубничка»", "Алёна Лыкова — «Клубничка»"],
+        "игрушка": ["Ольга Бузова — «Игрушка»", "Advinke — «Игрушка»", "Alonely — «игрушка»"],
+        "наручники": ["Bertchik — «Наручники»", "BOGATYREVA — «Наручники»", "Danny Blanco — «Наручники»"],
+        "плётка": ["Egregor — «Плётка»", "The Грани — «Плетка»", "Леба Вафельникова — «Плётка»"],
+        "простыня": ["Alex.Kiw — «Простыня»", "Brom — «Простыня»", "diseVse — «Простыня»"],
+        "спальня": ["dripshotik — «Спальня»", "Fendi Luver — «Спальня»", "Hightide — «СПАЛЬНЯ»"],
+        "мотель": ["Анжелика Варум — «Ночной мотель»", "Кружок — «Мотель»", "Штиль — «Мотель»"],
+        "бокал": ["Пикник — «Бокал»", "Sam Wick — «Бокал»", "David Davidov — «Бокал Вина»"],
+        "близость": ["Euglena — «Близость»", "fruktorian — «БЛИЗОСТЬ»", "gilgamesh666 — «близость»"],
+        "удовольствие": ["71-е подполье — «Удовольствие»", "asterigata — «Удовольствие»", "Centner — «Удовольствие»"],
+        "наслаждение": ["Anastasia Gaia — «Наслаждение»", "Corn Wave — «наслаждение»", "FFFFAKKKKINGGGG — «Наслаждение»"],
+        "возбуждение": ["LD BESTIE — «Возбуждение»", "RepaInk — «Возбуждение»", "СтрипЗвук — «Возбуждение»"],
+      };
+
+      /* =====================================================
          КОНСТАНТЫ И СОСТОЯНИЕ
          ===================================================== */
       const PLAYER_COLORS = [
@@ -2610,6 +2997,11 @@
         timeoutTitle: document.getElementById("timeoutTitle"),
         timeoutPlayers: document.getElementById("timeoutPlayers"),
         timeoutContinueBtn: document.getElementById("timeoutContinueBtn"),
+
+        songRevealOverlay: document.getElementById("songRevealOverlay"),
+        songRevealTitle: document.getElementById("songRevealTitle"),
+        songRevealList: document.getElementById("songRevealList"),
+        songRevealNextBtn: document.getElementById("songRevealNextBtn"),
 
         toast: document.getElementById("toast")
       };
@@ -3052,6 +3444,77 @@
         document.body.classList.remove("is-timeout-open");
       }
 
+      function getSongHints(word) {
+        const hints = SONG_HINTS[word];
+        if (!Array.isArray(hints)) return [];
+        return hints.filter((song) => typeof song === "string" && song.trim()).slice(0, 3);
+      }
+
+      function renderSongReveal(word, hints) {
+        els.songRevealTitle.textContent = "«" + word + "»";
+        els.songRevealList.replaceChildren();
+
+        hints.forEach((song) => {
+          const item = document.createElement("li");
+          item.className = "song-reveal__song";
+
+          const note = document.createElement("span");
+          note.className = "song-reveal__note";
+          note.setAttribute("aria-hidden", "true");
+          note.textContent = "♪";
+
+          const text = document.createElement("span");
+          text.textContent = song;
+
+          item.append(note, text);
+          els.songRevealList.appendChild(item);
+        });
+      }
+
+      function showSongsForRound() {
+        closeTimeoutModal();
+
+        const current = state.currentWord;
+        const hints = current ? getSongHints(current.word) : [];
+
+        resetTimer();
+
+        if (!state.isPlaying || !current || hints.length === 0) {
+          dealNextWord();
+          return;
+        }
+
+        renderSongReveal(current.word, hints);
+        els.songRevealOverlay.hidden = false;
+        els.app.inert = true;
+        document.body.classList.add("is-song-open");
+
+        window.setTimeout(() => {
+          if (!els.songRevealOverlay.hidden) {
+            els.songRevealTitle.focus({ preventScroll: true });
+          }
+        }, 40);
+      }
+
+      function closeSongReveal() {
+        if (els.songRevealOverlay.hidden) return;
+
+        els.songRevealOverlay.hidden = true;
+        els.app.inert = false;
+        document.body.classList.remove("is-song-open");
+      }
+
+      function continueAfterSongReveal() {
+        if (!state.isPlaying) {
+          closeSongReveal();
+          return;
+        }
+
+        closeSongReveal();
+        dealNextWord();
+        els.timerBtn.focus({ preventScroll: true });
+      }
+
       function continueAfterTimeout() {
         if (!state.isPlaying) {
           closeTimeoutModal();
@@ -3059,8 +3522,7 @@
         }
 
         closeTimeoutModal();
-        dealNextWord();
-        els.timerBtn.focus({ preventScroll: true });
+        showSongsForRound();
       }
 
       function awardPointAfterTimeout(playerId) {
@@ -3071,31 +3533,25 @@
 
         closeTimeoutModal();
         awardPoint(playerId);
-
-        if (state.isPlaying) {
-          els.timerBtn.focus({ preventScroll: true });
-        }
       }
 
-      function trapTimeoutFocus(event) {
-        if (els.timeoutOverlay.hidden || event.key !== "Tab") return;
+      function trapFocusWithin(event, overlay, heading) {
+        if (overlay.hidden || event.key !== "Tab") return;
 
-        const focusable = Array.from(
-          els.timeoutOverlay.querySelectorAll("button:not([disabled])")
-        );
+        const focusable = Array.from(overlay.querySelectorAll("button:not([disabled])"));
         if (focusable.length === 0) return;
 
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
 
-        if (!els.timeoutOverlay.contains(document.activeElement)) {
+        if (!overlay.contains(document.activeElement)) {
           event.preventDefault();
           (event.shiftKey ? last : first).focus();
           return;
         }
 
         if (event.shiftKey) {
-          if (document.activeElement === first || document.activeElement === els.timeoutTitle) {
+          if (document.activeElement === first || document.activeElement === heading) {
             event.preventDefault();
             last.focus();
           }
@@ -3105,6 +3561,14 @@
         }
       }
 
+      function trapTimeoutFocus(event) {
+        trapFocusWithin(event, els.timeoutOverlay, els.timeoutTitle);
+      }
+
+      function trapSongFocus(event) {
+        trapFocusWithin(event, els.songRevealOverlay, els.songRevealTitle);
+      }
+
       function startGame() {
         if (state.players.length < 2) {
           showToast("Для старта нужно минимум два игрока.");
@@ -3112,6 +3576,7 @@
         }
 
         closeTimeoutModal();
+        closeSongReveal();
         unlockAudio();
         window.clearTimeout(gameOverTimeout);
         resetTimer();
@@ -3202,11 +3667,12 @@
           return;
         }
 
-        dealNextWord();
+        showSongsForRound();
       }
 
       function finishGame(player) {
         closeTimeoutModal();
+        closeSongReveal();
         resetTimer();
         hideToast();
         document.body.classList.remove("is-alarm");
@@ -3245,6 +3711,7 @@
       function playAgain() {
         state.isPlaying = false;
         closeTimeoutModal();
+        closeSongReveal();
         window.clearTimeout(gameOverTimeout);
         resetTimer();
         hideToast();
@@ -3409,12 +3876,14 @@
 
       els.skipBtn.addEventListener("click", () => {
         if (!state.isPlaying) return;
-        dealNextWord();
+        showSongsForRound();
       });
 
       els.playAgainBtn.addEventListener("click", playAgain);
       els.timeoutContinueBtn.addEventListener("click", continueAfterTimeout);
+      els.songRevealNextBtn.addEventListener("click", continueAfterSongReveal);
       document.addEventListener("keydown", trapTimeoutFocus);
+      document.addEventListener("keydown", trapSongFocus);
 
       // Первичная настройка интерфейса.
       setTargetScore(5);
