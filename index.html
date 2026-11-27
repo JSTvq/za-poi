@@ -1769,6 +1769,38 @@
       text-shadow: 0 0 10px rgba(255, 0, 255, 0.56);
     }
 
+    .song-reveal__song-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .song-reveal__line {
+      flex: 0 0 auto;
+      align-self: center;
+      padding: 4px 0;
+      border-bottom: 1px dotted rgba(252, 238, 10, 0.5);
+      color: var(--yellow);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .song-reveal__line:active {
+      color: #fff;
+    }
+
+    .song-reveal__hint {
+      margin: 9px 0 0;
+      color: #8f7aa6;
+      font-size: 10px;
+      line-height: 1.4;
+      text-align: left;
+    }
+
     .song-reveal__next {
       width: 100%;
       min-height: 58px;
@@ -2491,6 +2523,7 @@
       <p id="songRevealText" class="song-reveal__text">Можно было спеть:</p>
 
       <ul id="songRevealList" class="song-reveal__list"></ul>
+      <p class="song-reveal__hint">Подойдёт и песня, где слово есть только в тексте. «Строчка» откроет поиск по песне.</p>
 
       <button id="songRevealNextBtn" class="btn btn--primary song-reveal__next" type="button">
         Следующее слово
@@ -2919,6 +2952,62 @@
       };
 
       /* =====================================================
+         ДОПОЛНИТЕЛЬНЫЙ ЗАПАС ПЕСЕН: 50 треков
+         ===================================================== */
+      const EXTRA_SONG_HINTS = {
+        "ночь": ["Каспийский груз — «Ночь»"],
+        "сердце": ["AELITA AZINA — «Сердце»"],
+        "небо": ["Би-2 — «Небо»"],
+        "дождь": ["Тима Белорусских — «Дождь»"],
+        "дорога": ["5 Станция — «Дорога»"],
+        "луна": ["Grosu — «Луна»"],
+        "звезда": ["Кино — «Звезда»"],
+        "город": ["Aquarium — «Город»"],
+        "ветер": ["ДДТ — «Ветер»"],
+        "снег": ["Сергей Лазарев — «Снег»"],
+        "любовь": ["ДДТ — «Любовь»"],
+        "огонь": ["Ленинград — «Огонь и лёд»"],
+        "вода": ["Ленинград — «Вода»"],
+        "солнце": ["Кристина Орбакайте — «Солнце»"],
+        "рассвет": ["Джизус — «РАССВЕТ»"],
+        "закат": ["20 Years — «Закат»"],
+        "море": ["Полина Гагарина — «Море»"],
+        "река": ["Aquarium — «Река»"],
+        "берег": ["Григорий Лепс — «Берега»"],
+        "песок": ["Найк Борзов — «Песок»"],
+        "гроза": ["ANNA ASTI — «Гроза»"],
+        "туман": ["Мураками — «Туман»"],
+        "облако": ["Валерий Леонтьев — «Облаком»"],
+        "радуга": ["Валерия — «Радуга-дуга»"],
+        "зима": ["Полина Гагарина — «ЗИМА»"],
+        "весна": ["Miyagi — «Весна»"],
+        "лето": ["Григорий Лепс — «Лето»"],
+        "осень": ["2lup — «Осень»"],
+        "утро": ["Наутилус Помпилиус — «Утро Полины»"],
+        "вечер": ["Dabro — «Вечерами»"],
+        "день": ["Ленинград — «День рождения»"],
+        "час": ["Валерия — «Часики»"],
+        "минута": ["cheichai — «Минута»"],
+        "время": ["Miyagi — «Время»"],
+        "жизнь": ["10AGE — «Жизнь»"],
+        "судьба": ["25/17 — «Судьба»"],
+        "мечта": ["4atty aka Tilla — «Мечта»"],
+        "надежда": ["Alex Kravtsov — «Надежда»"],
+        "вера": ["Баста — «Вера»"],
+        "правда": ["ДДТ — «Правда на правду»"],
+        "ложь": ["Altery — «Ложь»"],
+        "свобода": ["Кристина Орбакайте — «Свобода»"],
+        "воля": ["Макс Корж — «Воля»"],
+        "сила": ["Kara Kross — «Сила»"],
+        "слабость": ["67pain — «слабость»"],
+        "страх": ["Мумий Тролль — «Страху нет»"],
+        "смех": ["AcidHeart — «смех»"],
+        "слеза": ["Джизус — «Слеза великого отчаяния»"],
+        "улыбка": ["9 грамм — «Улыбка»"],
+        "взгляд": ["Пикник — «Взгляд туманный пьёт нирвану»"],
+      };
+
+      /* =====================================================
          КОНСТАНТЫ И СОСТОЯНИЕ
          ===================================================== */
       const PLAYER_COLORS = [
@@ -2944,6 +3033,7 @@
         lastWord: "",
         currentWord: null,
         isPlaying: false,
+        usedWords: new Set(),
         timer: {
           intervalId: null,
           endAt: 0,
@@ -3178,10 +3268,14 @@
 
         const count = state.players.length;
         const ready = count >= 2;
-        els.startBtn.disabled = !ready;
-        els.playerHint.classList.toggle("hint--ready", ready);
+        const hasWords = makeWordPool().length > 0;
+        els.startBtn.disabled = !ready || !hasWords;
+        els.playerHint.classList.toggle("hint--ready", ready && hasWords);
 
-        if (ready) {
+        if (!hasWords) {
+          els.playerHint.textContent =
+            "Все слова этой сессии использованы. Обновите страницу, чтобы начать новую сессию.";
+        } else if (ready) {
           els.playerHint.textContent =
             count + " " + plural(count, ["игрок", "игрока", "игроков"]) +
             " в игре. Можно начинать!";
@@ -3245,15 +3339,29 @@
         state.mode = mode;
         setPressedGroup(els.modeButtons, (button) => button.dataset.mode === mode);
         updateDeckInfo();
+        renderLobby();
       }
 
       function updateDeckInfo() {
+        const remaining = makeWordPool().length;
+        const total = state.mode === "adult" ? WORDS.length : WORDS.filter((item) => item.category === "base").length;
+
+        els.deckInfo.classList.toggle("is-adult", state.mode === "adult");
+
+        if (remaining === 0) {
+          els.deckInfo.textContent =
+            "Все слова этой сессии использованы. Обновите страницу, чтобы начать новую сессию.";
+          return;
+        }
+
         if (state.mode === "adult") {
-          els.deckInfo.textContent = "150 базовых + 50 взрослых слов. Всего 200. Только для компании 18+.";
-          els.deckInfo.classList.add("is-adult");
+          els.deckInfo.textContent =
+            "150 базовых + 50 взрослых слов. В сессии осталось: " + remaining + " из " + total +
+            ". Слова не повторяются.";
         } else {
-          els.deckInfo.textContent = "150 базовых слов. Подходит для любой компании.";
-          els.deckInfo.classList.remove("is-adult");
+          els.deckInfo.textContent =
+            "150 базовых слов. В сессии осталось: " + remaining + " из " + total +
+            ". Слова не повторяются.";
         }
       }
 
@@ -3273,8 +3381,11 @@
          КОЛОДА
          ===================================================== */
       function makeWordPool() {
-        if (state.mode === "adult") return WORDS.slice();
-        return WORDS.filter((item) => item.category === "base");
+        const pool = state.mode === "adult"
+          ? WORDS.slice()
+          : WORDS.filter((item) => item.category === "base");
+
+        return pool.filter((item) => !state.usedWords.has(item.word));
       }
 
       function buildDeck() {
@@ -3284,28 +3395,14 @@
       }
 
       function drawFromDeck() {
-        if (state.deck.length === 0) {
-          state.deck = shuffle(makeWordPool());
-          state.deckIndex = 0;
-        }
-
         if (state.deckIndex >= state.deck.length) {
-          const previousWord = state.lastWord;
-          state.deck = shuffle(makeWordPool());
-          state.deckIndex = 0;
-
-          // Не даём одному и тому же слову выпасть дважды подряд на стыке колод.
-          if (state.deck.length > 1 && state.deck[0].word === previousWord) {
-            const swapIndex = 1 + Math.floor(Math.random() * (state.deck.length - 1));
-            const first = state.deck[0];
-            state.deck[0] = state.deck[swapIndex];
-            state.deck[swapIndex] = first;
-          }
+          return null;
         }
 
         const item = state.deck[state.deckIndex];
         state.deckIndex += 1;
         state.lastWord = item.word;
+        state.usedWords.add(item.word);
         return item;
       }
 
@@ -3445,9 +3542,17 @@
       }
 
       function getSongHints(word) {
-        const hints = SONG_HINTS[word];
-        if (!Array.isArray(hints)) return [];
-        return hints.filter((song) => typeof song === "string" && song.trim()).slice(0, 3);
+        const baseHints = Array.isArray(SONG_HINTS[word]) ? SONG_HINTS[word] : [];
+        const extraHints = Array.isArray(EXTRA_SONG_HINTS[word]) ? EXTRA_SONG_HINTS[word] : [];
+        const unique = [];
+
+        baseHints.concat(extraHints).forEach((song) => {
+          if (typeof song === "string" && song.trim() && !unique.includes(song)) {
+            unique.push(song.trim());
+          }
+        });
+
+        return shuffle(unique).slice(0, 3);
       }
 
       function renderSongReveal(word, hints) {
@@ -3464,9 +3569,27 @@
           note.textContent = "♪";
 
           const text = document.createElement("span");
+          text.className = "song-reveal__song-text";
           text.textContent = song;
 
-          item.append(note, text);
+          const parsed = /^(.*?) — «(.*)»$/.exec(song);
+          const query = parsed
+            ? parsed[1] + " " + parsed[2] + " " + word + " текст песни"
+            : song + " " + word + " текст песни";
+          const lineLink = document.createElement("a");
+          lineLink.className = "song-reveal__line";
+          lineLink.href = "https://yandex.ru/search/?text=" + encodeURIComponent(query);
+          lineLink.target = "_blank";
+          lineLink.rel = "noopener noreferrer";
+          lineLink.textContent = "Строчка ↗";
+          lineLink.title = "Открыть текст песни и найти строчку со словом «" + word + "»";
+          lineLink.setAttribute(
+            "aria-label",
+            "Открыть текст песни " + (parsed ? parsed[1] + " — " + parsed[2] : song) +
+            " и найти строчку со словом " + word
+          );
+
+          item.append(note, text, lineLink);
           els.songRevealList.appendChild(item);
         });
       }
@@ -3575,6 +3698,13 @@
           return;
         }
 
+        if (makeWordPool().length === 0) {
+          showToast("Все слова этой сессии использованы. Обновите страницу для новой сессии.");
+          updateDeckInfo();
+          renderLobby();
+          return;
+        }
+
         closeTimeoutModal();
         closeSongReveal();
         unlockAudio();
@@ -3598,7 +3728,12 @@
         showScreen(els.gameScreen);
 
         resetTimer();
-        displayWord(drawFromDeck());
+        const firstWord = drawFromDeck();
+        if (!firstWord) {
+          handleNoWordsLeft();
+          return;
+        }
+        displayWord(firstWord);
         startTimer();
       }
 
@@ -3633,8 +3768,27 @@
 
       function dealNextWord() {
         resetTimer();
-        displayWord(drawFromDeck());
+
+        const nextWord = drawFromDeck();
+        if (!nextWord) {
+          handleNoWordsLeft();
+          return;
+        }
+
+        displayWord(nextWord);
         startTimer();
+      }
+
+      function handleNoWordsLeft() {
+        state.isPlaying = false;
+        state.currentWord = null;
+        resetTimer();
+        closeTimeoutModal();
+        closeSongReveal();
+        showScreen(els.lobbyScreen);
+        updateDeckInfo();
+        renderLobby();
+        showToast("Все слова этой сессии использованы. Обновите страницу для новой сессии.");
       }
 
       function awardPoint(playerId) {
@@ -3728,6 +3882,7 @@
         state.currentWord = null;
 
         showScreen(els.lobbyScreen);
+        updateDeckInfo();
         renderLobby();
       }
 
